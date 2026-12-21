@@ -2553,7 +2553,7 @@
                         }
                         return `<div class="card-box">${imageTag(src, `作品${i + 1}`, i)}</div>`;
                     }).join("");
-                    return `<div class="cards-grid">${inner}</div><div class="hb-banner" data-hb-src="https://img.alicdn.com/imgextra/i4/3952997314/O1CN01gCpVziju0lC6Ei0S_!!3952997314.webp"><div class="hb-halftone"></div></div><div class="hb-pair"><div class="hb-pair-item"><img src="https://img.alicdn.com/imgextra/i4/3952997314/O1CN01T3cX9KXiolE24uCu_!!3952997314.webp" alt="作品展示" decoding="async" loading="lazy"></div><div class="hb-pair-item"><img src="https://img.alicdn.com/imgextra/i2/3952997314/O1CN01I09hlUU18GL24uCu_!!3952997314.webp" alt="作品展示" decoding="async" loading="lazy"></div></div>`;
+                    return `<div class="cards-grid">${inner}</div><div class="hb-banner" data-hb-src="https://img.alicdn.com/imgextra/i4/3952997314/O1CN01gCpVziju0lC6Ei0S_!!3952997314.webp"><div class="hb-halftone"></div></div><div class="hb-pair"><div class="hb-pair-item"><img src="https://img.alicdn.com/imgextra/i4/3952997314/O1CN01T3cX9KXiolE24uCu_!!3952997314.webp" alt="作品展示" decoding="async" loading="lazy"></div><div class="hb-pair-item"><img src="https://img.alicdn.com/imgextra/i3/3952997314/O1CN01oJHNwRvW3rC24uCu_!!3952997314.webp" alt="作品展示" decoding="async" loading="lazy"></div></div><div class="hb-pair hb-pair-last"><div class="hb-pair-item"><img src="https://img.alicdn.com/imgextra/i2/3952997314/O1CN01I09hlUU18GL24uCu_!!3952997314.webp" alt="作品展示" decoding="async" loading="lazy"></div><div class="hb-pair-item"><img src="https://img.alicdn.com/imgextra/i1/3952997314/O1CN01lnyJPrZYgQC24uCu_!!3952997314.webp" alt="作品展示" decoding="async" loading="lazy"></div></div>`;
                 }
                 return `<div class="cards-grid">${images.map((src, i) => `<div class="card-box">${imageTag(src, `作品${i + 1}`, i)}</div>`).join("")}</div>`;
             }
@@ -7874,12 +7874,13 @@ void main() {
         .hb-banner{position:relative;width:100%;margin-top:16px;aspect-ratio:32/5;border-radius:20px;overflow:hidden;background:#d7d6d2;}
         .hb-banner .hb-halftone{position:absolute;inset:0;}
         .hb-banner .hb-halftone .hb-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
-        .hb-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;margin-top:16px;margin-bottom:90px;}
+        .hb-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;margin-top:16px;}
+        .hb-pair-last{margin-bottom:90px;}
         .hb-pair-item{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:#d7d6d2;border:3.5px solid rgb(226,131,1);box-shadow:0 8px 24px rgba(0,0,0,0.08);line-height:0;}
         .hb-pair-item img{width:100%;height:100%;object-fit:cover;display:block;}
         /* 移动端 banner 不用桌面那种 6.4:1 的极扁比例——375px 下 4/1 只有约 89px，
            半调网点会糊成一团；改回 3.2:1（约 111px）保证半调图可读。 */
-        @media (max-width:720px){.hb-banner{aspect-ratio:16/5;}.hb-pair{margin-bottom:calc(84px + var(--safe-bottom));}}
+        @media (max-width:720px){.hb-banner{aspect-ratio:16/5;}.hb-pair-last{margin-bottom:calc(84px + var(--safe-bottom));}}
         @media (max-width:560px){.hb-pair{gap:10px;}.hb-pair-item{border-radius:14px;border-width:2.5px;}}
         /* 超窄屏双图改单列堆叠：两张 1024 方图并排会缩到不足 170px，单列占满宽更清晰 */
         @media (max-width:400px){.hb-pair{grid-template-columns:1fr;gap:14px;}}
