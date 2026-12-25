@@ -1779,6 +1779,24 @@
             /* 尾图前后对比的第二张图 */
             const detail1TailImageAfter = "https://img.alicdn.com/imgextra/i1/3952997314/O1CN01fYI9axgi5MJ3thAe_!!3952997314.webp";
 
+            /* ═══════════════════════════════════════════════════════════════
+               detail1 底部的「banner + 图墙」集中配置
+               —— 以后加图 / 换图 / 删图，只改下面这两块，别处都不用动。
+               ═══════════════════════════════════════════════════════════════ */
+
+            /* ① banner 半调图：换图就改这一行的 URL */
+            const detail1BannerImage = "https://img.alicdn.com/imgextra/i4/3952997314/O1CN01gCpVziju0lC6Ei0S_!!3952997314.webp";
+
+            /* ② 底部图墙：每一行 = 一排，一行放 1~2 张图（放 1 张占半排，放 2 张铺满）。
+               加一排 → 复制最后一行，改 URL；
+               换某张 → 直接改对应 URL；
+               删一排 → 删掉整行。 */
+            const detail1Wall = [
+                ["https://img.alicdn.com/imgextra/i4/3952997314/O1CN01T3cX9KXiolE24uCu_!!3952997314.webp", "https://img.alicdn.com/imgextra/i3/3952997314/O1CN01oJHNwRvW3rC24uCu_!!3952997314.webp"],
+                ["https://img.alicdn.com/imgextra/i2/3952997314/O1CN01I09hlUU18GL24uCu_!!3952997314.webp", "https://img.alicdn.com/imgextra/i1/3952997314/O1CN01lnyJPrZYgQC24uCu_!!3952997314.webp"],
+                ["https://img.alicdn.com/imgextra/i4/3952997314/O1CN012sNLj4uG4sB24uCu_!!3952997314.webp", "https://img.alicdn.com/imgextra/i4/3952997314/O1CN01SZ1Ldmcxg9E24uCu_!!3952997314.webp"]
+            ];
+
             let currentPage = "home", savedScrollY = 0, vh = window.innerHeight, lastMouseX = window.innerWidth / 2, lastMouseY = window.innerHeight / 2, returningHome = false, complete = false, warmupStarted = false, snapAnimating = false, activeHomeSection = 0, page3VideosHydrated = false;
             const page3Videos = Array.from(page3.querySelectorAll("video"));
 
@@ -2553,7 +2571,13 @@
                         }
                         return `<div class="card-box">${imageTag(src, `作品${i + 1}`, i)}</div>`;
                     }).join("");
-                    return `<div class="cards-grid">${inner}</div><div class="hb-banner" data-hb-src="https://img.alicdn.com/imgextra/i4/3952997314/O1CN01gCpVziju0lC6Ei0S_!!3952997314.webp"><div class="hb-halftone"></div></div><div class="hb-pair"><div class="hb-pair-item"><img src="https://img.alicdn.com/imgextra/i4/3952997314/O1CN01T3cX9KXiolE24uCu_!!3952997314.webp" alt="作品展示" decoding="async" loading="lazy"></div><div class="hb-pair-item"><img src="https://img.alicdn.com/imgextra/i3/3952997314/O1CN01oJHNwRvW3rC24uCu_!!3952997314.webp" alt="作品展示" decoding="async" loading="lazy"></div></div><div class="hb-pair hb-pair-last"><div class="hb-pair-item"><img src="https://img.alicdn.com/imgextra/i2/3952997314/O1CN01I09hlUU18GL24uCu_!!3952997314.webp" alt="作品展示" decoding="async" loading="lazy"></div><div class="hb-pair-item"><img src="https://img.alicdn.com/imgextra/i1/3952997314/O1CN01lnyJPrZYgQC24uCu_!!3952997314.webp" alt="作品展示" decoding="async" loading="lazy"></div></div>`;
+                    /* 图墙按 detail1Wall 清单动态生成：加/换/删图只改上面的清单 */
+                    const wall = detail1Wall.map((row, ri) => {
+                        const last = ri === detail1Wall.length - 1;
+                        const cells = row.map(src => `<div class="hb-pair-item"><img src="${src}" alt="作品展示" decoding="async" loading="lazy"></div>`).join("");
+                        return `<div class="hb-pair${last ? ' hb-pair-last' : ''}">${cells}</div>`;
+                    }).join("");
+                    return `<div class="cards-grid">${inner}</div><div class="hb-banner" data-hb-src="${detail1BannerImage}"><div class="hb-halftone"></div></div>${wall}`;
                 }
                 return `<div class="cards-grid">${images.map((src, i) => `<div class="card-box">${imageTag(src, `作品${i + 1}`, i)}</div>`).join("")}</div>`;
             }
